@@ -139,7 +139,7 @@ const LandingPage = {
 
     <!-- FOOTER -->
     <footer style="background:var(--bg-card);border-top:1px solid var(--border);padding:2rem 0;text-align:center;color:var(--text-dim);font-size:12px;">
-      <p>© 2024 A-Z Household Services &nbsp;|&nbsp; Parth Jain &nbsp;|&nbsp; IITM: 23f2003877 &nbsp;|&nbsp; VIT: 23bce10156</p>
+      <p>© 2024 A-Z Household Services &nbsp;|&nbsp; Parth Jain</p>
     </footer>
   </div>
   `,

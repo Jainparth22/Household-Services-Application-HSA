@@ -11,7 +11,7 @@
 import os
 import csv
 import traceback
-from datetime import datetime, timezone, timedelta
+from datetime import date, datetime, timezone, timedelta
 from html import escape
 
 from celery import shared_task
@@ -162,6 +162,9 @@ def monthly_report(self, year=None, month=None):
             reports_dir = os.path.join(EXPORT_FOLDER, "reports", month_str)
             os.makedirs(reports_dir, exist_ok=True)
 
+            first_day = date(year, month, 1)
+            next_month = date(year + (month == 12), month % 12 + 1, 1)
+
             customers = Customer.query.all()
             files_generated = []
             emailed = 0
@@ -172,8 +175,8 @@ def monthly_report(self, year=None, month=None):
                     ServiceRequest.query
                     .filter(ServiceRequest.customer_id == customer.id)
                     .filter(
-                        ServiceRequest.date_of_request >= f"{year}-{month:02d}-01",
-                        ServiceRequest.date_of_request < f"{year}-{month+1:02d}-01" if month < 12 else f"{year+1}-01-01",
+                        ServiceRequest.date_of_request >= first_day,
+                        ServiceRequest.date_of_request < next_month,
                     )
                     .all()
                 )

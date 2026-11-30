@@ -215,3 +215,22 @@ def test_email_is_off_without_a_server(app):
 
 def test_health(client):
     assert client.get("/health").get_json() == {"status": "ok"}
+
+
+def test_december_report_covers_december_only(app, client, admin, tmp_path, monkeypatch):
+    # December is the month whose end falls in the next year.
+    from backend import tasks
+
+    pid, _ = professional(app, client, admin, "priya", "Cleaning")
+    client.post("/auth/register/customer", json={"email": "d@x.test", "password": PASSWORD, "full_name": "Dee"})
+    headers = login(client, "d@x.test")[1]
+    year = date.today().year + 1
+    for day in (f"{year}-12-31", f"{year + 1}-01-01"):
+        assert book(client, headers, service_id(app), pid, day=day).status_code == 201
+    monkeypatch.setattr("backend.notify.send_html", lambda to, *a: True)
+
+    result = tasks.monthly_report.apply(args=(year, 12)).get()
+    assert result.get("emailed") == 1, result
+    html = "".join(open(f, encoding="utf-8").read()
+                   for f in glob.glob(str(tmp_path / f"exports/reports/{year}-12/*.html")))
+    assert f"{year}-12-31" in html and f"{year + 1}-01-01" not in html
