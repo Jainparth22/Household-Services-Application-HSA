@@ -1,7 +1,5 @@
 # A-Z Household Services Application (HSA)
 
-> **Student:** Parth Jain | **IITM:** 23f2003877 | **VIT:** 23bce10156
-
 A full-stack Household Services platform built with **Flask + Vue 3 (CDN) + SQLite + Redis + Celery**.  
 Customers can book home services, professionals manage requests, and admins control the entire platform.
 
@@ -130,7 +128,7 @@ pytest -q -rs
 
 - No default passwords or signing keys. The admin is created once and never overwritten.
 - Debug mode is off and the server listens on localhost unless configured otherwise.
-- This is a course project with a SQLite database. It has not been load tested or deployed, and must not hold real personal data.
+- This is a demonstration project with a SQLite database. It has not been load tested or deployed, and must not hold real personal data.
 
 ---
 
@@ -183,6 +181,3 @@ pytest -q -rs
 | monthly_report | 1st of month 4:00 AM IST | Per-customer HTML in backend/exports/reports/ |
 | export_csv | User-triggered | CSV in backend/exports/csv/ |
 
----
-
-*Built for IIT Madras — Modern Application Development II (MAD-2)*
